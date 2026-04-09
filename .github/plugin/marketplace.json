@@ -1,0 +1,35 @@
+{
+  "name": "plaud-obsidian",
+  "metadata": {
+    "description": "Sync Plaud AI recorder recordings to an Obsidian vault",
+    "version": "1.0.0"
+  },
+  "owner": {
+    "name": "diverdown1964"
+  },
+  "plugins": [
+    {
+      "name": "plaud-obsidian",
+      "source": "./",
+      "description": "Sync Plaud AI recorder recordings (transcripts and AI summaries) to an Obsidian vault — local or GitHub-backed",
+      "version": "1.0.0",
+      "skills": [
+        "./skills/plaud-obsidian"
+      ],
+      "agents": [
+        "./agents/PlaudObsidian.agent.md"
+      ],
+      "repository": "https://github.com/diverdown1964/plaud-obsidian",
+      "keywords": [
+        "plaud",
+        "obsidian",
+        "recordings",
+        "transcripts",
+        "ai-summaries",
+        "vault",
+        "notes"
+      ],
+      "license": "MIT"
+    }
+  ]
+}

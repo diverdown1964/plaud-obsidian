@@ -1,0 +1,13 @@
+interface:
+  display_name: "Plaud to Obsidian"
+  short_description: "Sync Plaud recordings (transcripts, AI summaries) to an Obsidian vault as markdown notes."
+  default_prompt: >
+    Use $plaud-obsidian to sync Plaud recordings to the user's Obsidian vault.
+    First check config with `plaud-obsidian config --json`, then list available recordings
+    with `plaud files list --json --limit 25` (from the plaud CLI) if needed to identify IDs,
+    then run `plaud-obsidian sync` with the appropriate filters (--id, --last, --since/--until),
+    --vault and --folder if specified, and --types based on user preference.
+    Always use --json for output parsing. Report the sync summary to the user.
+
+policy:
+  allow_implicit_invocation: true

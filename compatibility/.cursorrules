@@ -1,0 +1,31 @@
+# Plaud → Obsidian — Cursor Rules
+
+## Tool
+Use `node "C:/Repos/Plaud to Obsidian/dist/cli.js"` to sync Plaud recordings to Obsidian.
+
+## When to invoke
+- User asks to sync Plaud recordings to Obsidian
+- User mentions "Plaud", "recording", "transcript", "meeting notes to Obsidian"
+- User wants to sync last N days, a date range, or specific recording IDs
+
+## Commands
+
+```
+# Check auth and config
+node "C:/Repos/Plaud to Obsidian/dist/cli.js" config
+
+# Sync last 7 days to local vault
+node "C:/Repos/Plaud to Obsidian/dist/cli.js" sync --last 7d
+
+# Sync date range to GitHub vault
+node "C:/Repos/Plaud to Obsidian/dist/cli.js" sync --since 2026-03-23 --until 2026-03-28 --target github --folder "Events/My Event"
+
+# Sync specific recording
+node "C:/Repos/Plaud to Obsidian/dist/cli.js" sync --id <id> --target github
+```
+
+## Rules
+- Always run `config` first if unsure about auth state
+- Use `--force` only when user explicitly wants to overwrite
+- Use `--target github` for portable multi-device vault sync
+- Folder paths support `/` for subfolders (e.g. `Events/Summit 2026`)

@@ -1,0 +1,32 @@
+# Plaud → Obsidian — Windsurf Rules
+
+## Tool
+`node "C:/Repos/Plaud to Obsidian/dist/cli.js"` — syncs Plaud AI recorder recordings to Obsidian vault.
+
+## Triggers
+Invoke when user wants to: sync Plaud recordings, send transcripts to Obsidian,
+push meeting notes to Obsidian vault, sync last week's recordings.
+
+## Usage
+
+```bash
+# Config check
+node "C:/Repos/Plaud to Obsidian/dist/cli.js" config
+
+# Sync last N days (local)
+node "C:/Repos/Plaud to Obsidian/dist/cli.js" sync --last 7d --folder "Plaud Recordings"
+
+# Sync date range (GitHub)
+node "C:/Repos/Plaud to Obsidian/dist/cli.js" sync --since YYYY-MM-DD --until YYYY-MM-DD --target github --folder "Events/Name"
+
+# Specific recording
+node "C:/Repos/Plaud to Obsidian/dist/cli.js" sync --id <recording-id>
+
+# Force re-sync
+node "C:/Repos/Plaud to Obsidian/dist/cli.js" sync --last 7d --force
+```
+
+## Note types
+- `transcript` — full speaker-labelled transcript
+- `ai-summaries` — all AI summary types (Meeting Notes, Action Items, etc.)
+- Default: both

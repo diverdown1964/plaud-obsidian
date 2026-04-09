@@ -1,0 +1,49 @@
+{
+  "name": "plaud-obsidian",
+  "version": "0.1.0",
+  "description": "Sync Plaud AI recorder recordings (transcripts, AI summaries) to an Obsidian vault. Skill for GitHub Copilot CLI, VS Code, Claude Code, Cursor, and Windsurf.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/diverdown1964/plaud-obsidian.git"
+  },
+  "keywords": [
+    "plaud",
+    "obsidian",
+    "copilot",
+    "github-copilot",
+    "claude",
+    "ai-skills",
+    "recordings",
+    "transcripts"
+  ],
+  "author": "diverdown1964",
+  "bin": {
+    "plaud-obsidian": "dist/cli.js"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json && node -e \"require('node:fs').chmodSync('dist/cli.js',0o755)\"",
+    "dev": "tsx src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "npm run typecheck",
+    "start": "node dist/cli.js"
+  },
+  "files": [
+    "dist/",
+    "skills/",
+    "compatibility/",
+    "install.ps1",
+    "install.sh",
+    "README.md"
+  ],
+  "dependencies": {
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.0"
+  }
+}
